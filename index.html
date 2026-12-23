@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cosmo Universe RP — Alpha 0.5</title>
+<style>
+:root{--bg:#10182b;--panel:#18243b;--panel2:#202f4b;--ink:#f5f7ff;--muted:#aebbd4;--cyan:#75e3e8;--gold:#ffd477;--line:#344665;--green:#8be0b0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 20% 0%,#30456b 0,#10182b 48%,#0a1020 100%);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+main{max-width:1050px;margin:auto;padding:28px 18px 60px}.hero{padding:36px 28px;border:1px solid #51698d;border-radius:24px;background:linear-gradient(120deg,#253e60dd,#18243beF),radial-gradient(circle at 85% 20%,#53b9c966,transparent 35%);box-shadow:0 22px 60px #0005}
+.kicker{color:var(--cyan);font-weight:800;letter-spacing:.16em;font-size:12px}.hero h1{font-size:clamp(32px,6vw,58px);line-height:1.02;margin:10px 0}.hero p{color:#d4deef;max-width:650px}.pill{display:inline-block;border:1px solid #6584a8;border-radius:99px;padding:5px 11px;color:var(--green);font-size:12px;font-weight:700}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.btn{border:0;border-radius:12px;padding:13px 18px;font-weight:800;font-size:15px;cursor:pointer;background:var(--cyan);color:#102033}.btn.secondary{background:#2a3c5b;color:var(--ink);border:1px solid #50688d}.btn.gold{background:var(--gold);color:#33250b}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:20px}.card{background:#18243bee;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 12px 30px #0002}.card h2{margin:0 0 8px;font-size:20px}.muted{color:var(--muted);font-size:14px}.hidden{display:none!important}
+input,select{width:100%;background:#0f1a2d;border:1px solid #526987;color:var(--ink);padding:12px;border-radius:10px;font:inherit;margin:6px 0 14px}
+label{display:block;font-size:13px;color:#c5d2e7;font-weight:700;margin-top:8px}.code{font-weight:900;letter-spacing:.12em;color:var(--gold);font-size:22px;word-break:break-word}
+.status{padding:11px 13px;border-radius:10px;background:#102f2b;color:#aaf0c9;margin-top:12px;font-size:14px}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center}.tag{font-size:12px;color:var(--cyan);font-weight:800}.list{padding-left:19px;color:#d5deee}.list li{margin:7px 0}
+footer{color:#9eacc4;font-size:12px;text-align:center;margin-top:24px}
+@media(max-width:600px){main{padding:14px 12px 40px}.hero{padding:25px 19px}}
+</style>
+</head>
+<body><main>
+<section class="hero">
+<div class="kicker">A LIVING CITY • A LIFE OF YOUR OWN</div>
+<h1>COSMO<br>UNIVERSE RP</h1>
+<p>A cozy, modern 3D life-simulation world. Begin as a baby, grow with your family, explore the city and build your own future.</p>
+<span class="pill">ALPHA 0.5 · ADMIN CODE PANEL</span>
+<div class="actions">
+<button class="btn" id="playBtn">Enter the city</button>
+<button class="btn secondary" id="openCodeBtn">Admin / Life Setup</button>
+<button class="btn secondary" id="serversBtn">Servers</button>
+</div>
+</section>
+
+<section class="grid" id="menuCards">
+<article class="card"><div class="tag">PUBLIC WORLD</div><h2>Public City</h2><p class="muted">Explore the shared-city concept with simulated residents. Online multiplayer is not connected in this prototype.</p></article>
+<article class="card"><div class="tag">PRIVATE WORLD</div><h2>Private Server</h2><p class="muted">Private room and invite features are planned. This build stores your setup on this device only.</p></article>
+<article class="card"><div class="tag">YOUR STORY</div><h2>Life Journey</h2><p class="muted">Start as a newborn and shape your character's family background, resources and long-term goals.</p></article>
+</section>
+
+<section class="grid hidden" id="codeSection">
+<article class="card">
+<div class="row"><h2>Admin access</h2><span class="tag">LOCAL DEMO</span></div>
+<p class="muted">Enter the development code to open the life-setup panel.</p>
+<label for="adminCode">Access code</label>
+<input id="adminCode" autocomplete="off" placeholder="Enter your code">
+<button class="btn gold" id="unlockBtn">Unlock panel</button>
+<div id="codeMessage" class="muted" aria-live="polite"></div>
+</article>
+<article class="card">
+<h2>Your development code</h2>
+<p class="muted">This is the code for this prototype. Keep it private if you want the setup controls to stay just for you.</p>
+<div class="code" id="shownCode">COSMO-ORIGIN-27</div>
+<button class="btn secondary" id="copyCodeBtn">Copy code</button>
+<p class="muted">Prototype warning: because this is a browser-only file, this code is not secure authentication. A real admin system needs server-side accounts and permissions.</p>
+</article>
+</section>
+
+<section class="card hidden" id="adminPanel" style="margin-top:16px">
+<div class="row"><h2>Cosmo Admin · Life Setup</h2><span class="pill">UNLOCKED</span></div>
+<p class="muted">Choose a starting background for your test character. The character still begins life as a baby; these settings describe the family you are born into.</p>
+<div class="grid">
+<div><label for="family">Family background</label><select id="family"><option value="Warm NPC family">Warm NPC family</option><option value="Player family (placeholder)">Player family (multiplayer placeholder)</option><option value="Business dynasty">Business dynasty</option><option value="Middle-class family">Middle-class family</option><option value="Modest suburban family">Modest suburban family</option><option value="Adoptive family">Adoptive family</option></select></div>
+<div><label for="wealth">Family wealth</label><select id="wealth"><option value="Comfortable">Comfortable</option><option value="Low income">Low income</option><option value="Middle class">Middle class</option><option value="Wealthy">Wealthy</option><option value="Very wealthy">Very wealthy</option></select></div>
+<div><label for="home">First home</label><select id="home"><option>Cozy suburban house</option><option>City apartment</option><option>Family townhouse</option><option>Luxury mansion</option><option>Small starter home</option></select></div>
+<div><label for="future">Future direction</label><select id="future"><option>Open future — discover life naturally</option><option>Education-focused</option><option>Creative and arts</option><option>Business and entrepreneurship</option><option>Public service</option><option>Technology and science</option></select></div>
+</div>
+<div class="actions"><button class="btn" id="saveSetup">Save life setup</button><button class="btn secondary" id="resetSetup">Reset choices</button></div>
+<div id="saveMessage" class="status hidden" aria-live="polite"></div>
+</section>
+
+<section class="card hidden" id="cityView" style="margin-top:16px">
+<div class="row"><h2>Welcome to Cosmo Universe</h2><span class="pill">LIFE START: BABY</span></div>
+<p id="welcomeText" class="muted">Your story is beginning.</p>
+<ul class="list"><li>Your character begins as a newborn.</li><li>Your family looks after you during early childhood.</li><li>Age progression, school, jobs, property and inheritance will be added in future milestones.</li></ul>
+<button class="btn secondary" id="backMenu">Back to menu</button>
+</section>
+
+<section class="card hidden" id="serverView" style="margin-top:16px">
+<h2>Server browser</h2><p class="muted">Server selection is a menu prototype. Real public/private multiplayer requires a hosted game server.</p>
+<div class="grid"><div class="card"><b>Public City 01</b><p class="muted">Simulated city · Online multiplayer not connected</p></div><div class="card"><b>Private Room</b><p class="muted">Invite codes will be added with the multiplayer backend.</p></div></div>
+<button class="btn secondary" id="serverBack">Back to menu</button>
+</section>
+<footer>Cosmo Universe RP · Alpha 0.5 · Browser prototype · Progress is saved on this device.</footer>
+</main>
+<script>
+const ACCESS_CODE='COSMO-ORIGIN-27';
+const $=id=>document.getElementById(id);
+const sections=['codeSection','adminPanel','cityView','serverView'];
+function hideViews(){sections.forEach(id=>$(id).classList.add('hidden'));$('menuCards').classList.remove('hidden');}
+$('openCodeBtn').onclick=()=>{hideViews();$('codeSection').classList.remove('hidden');};
+$('unlockBtn').onclick=()=>{
+ const ok=$('adminCode').value.trim().toUpperCase()===ACCESS_CODE;
+ $('codeMessage').textContent=ok?'Access granted. Your life setup panel is open.':'That code is not correct. Try the code shown beside the login panel.';
+ $('codeMessage').style.color=ok?'#8be0b0':'#ffb1a8';
+ if(ok){$('adminPanel').classList.remove('hidden');const s=JSON.parse(localStorage.getItem('cosmoSetup')||'{}');for(const k of ['family','wealth','home','future'])if(s[k])$(k).value=s[k];}
+};
+$('copyCodeBtn').onclick=async()=>{try{await navigator.clipboard.writeText(ACCESS_CODE);$('copyCodeBtn').textContent='Copied!';}catch(e){$('copyCodeBtn').textContent=ACCESS_CODE;}};
+$('saveSetup').onclick=()=>{
+ const data={family:$('family').value,wealth:$('wealth').value,home:$('home').value,future:$('future').value};
+ localStorage.setItem('cosmoSetup',JSON.stringify(data));
+ $('saveMessage').textContent='Life setup saved on this device. Your character will still begin as a baby.';
+ $('saveMessage').classList.remove('hidden');
+};
+$('resetSetup').onclick=()=>{localStorage.removeItem('cosmoSetup');['family','wealth','home','future'].forEach(id=>$(id).selectedIndex=0);$('saveMessage').classList.add('hidden');};
+$('playBtn').onclick=()=>{
+ const s=JSON.parse(localStorage.getItem('cosmoSetup')||'{}');
+ $('welcomeText').textContent=`You are born into a ${s.family||'Warm NPC family'} with a ${s.wealth||'Comfortable'} background, living in a ${s.home||'Cozy suburban house'}. Your future direction: ${s.future||'Open future — discover life naturally'}.`;
+ $('menuCards').classList.add('hidden');sections.forEach(id=>$(id).classList.add('hidden'));$('cityView').classList.remove('hidden');
+};
+$('serversBtn').onclick=()=>{hideViews();$('serverView').classList.remove('hidden');};
+$('backMenu').onclick=()=>{hideViews();};$('serverBack').onclick=()=>{hideViews();};
+</script>
+</body></html>
